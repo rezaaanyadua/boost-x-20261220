@@ -24,6 +24,7 @@ const addressPattern =
   /^https:\/\/(?:x|twitter)\.com\/([A-Za-z0-9_]{1,15})\/status\/(\d+)$/;
 const handles = new Set<string>();
 const ids = new Set<string>();
+const roundHandle = "zkii_gr";
 
 for (const post of posts) {
   if (typeof post !== "string") {
@@ -42,6 +43,9 @@ for (const post of posts) {
 
 if (handles.size !== 1) {
   throw new Error("all posts must come from one X account");
+}
+if (!handles.has(roundHandle)) {
+  throw new Error(`posts must come from @${roundHandle} for this round`);
 }
 
 mkdirSync(outDir, { recursive: true });
